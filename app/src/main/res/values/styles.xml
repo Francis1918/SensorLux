@@ -3,14 +3,14 @@
     <style name="Titulo_Lux">
         <item name="android:textSize">32sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textColor">#EBBCBC</item>
         <item name="android:fontFamily">sans-serif-black</item>
     </style>
 
     <style name="Texto_Lux">
         <item name="android:textSize">22sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">#3C3C4E</item>
+        <item name="android:textColor">#CCACAC</item>
         <item name="android:fontFamily">sans</item>
     </style>
 
