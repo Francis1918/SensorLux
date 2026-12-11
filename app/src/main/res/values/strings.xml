@@ -1,8 +1,11 @@
 <resources>
     <string name="app_name">SensorLux</string>
+    <string name="titulo_lux">Sensor de Luz</string>
+    <string name="desc_icono_lux">Icono del sensor de luz</string>
+    <string name="lux_esperando">Esperando sensor</string>
+    <string name="estado_inicial">Estado</string>
     <string name="valor_lux">%1$.1f lx</string>
-    <string name="estado_oscuro">Oscuridad</string>
-    <string name="estado_tenue">Luz tenue</string>
-    <string name="estado_normal">Luz normal</string>
-    <string name="estado_brillante">Luz brillante</string>
+    <string name="estado_oscuro">Ambiente oscuro</string>
+    <string name="estado_normal">Ambiente normal</string>
+    <string name="estado_iluminado">Ambiente iluminado</string>
 </resources>

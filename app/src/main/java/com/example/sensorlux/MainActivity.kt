@@ -6,25 +6,48 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Bundle
+import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity(), SensorEventListener {
 
     private lateinit var sensorManager: SensorManager
     private var sensorLuz: Sensor? = null
+    private lateinit var root: View
+    private lateinit var txtTitulo: TextView
     private lateinit var txtLux: TextView
     private lateinit var txtEstado: TextView
+    private lateinit var divisor: View
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
+        root = findViewById(R.id.lyt_main)
+        txtTitulo = findViewById(R.id.txt_titulo)
         txtLux = findViewById(R.id.txt_lux)
         txtEstado = findViewById(R.id.txt_estado)
+        divisor = findViewById(R.id.divisor)
+
+        //respetar las barras del sistema sin perder el margen del layout
+        val basePadding = resources.getDimensionPixelSize(R.dimen.margen_pantalla)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(
+                basePadding + bars.left,
+                basePadding + bars.top,
+                basePadding + bars.right,
+                basePadding + bars.bottom
+            )
+            insets
+        }
 
         //obtener el sensor manager
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
@@ -63,12 +86,20 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
 
         val lux = event.values[0]
         txtLux.text = getString(R.string.valor_lux, lux)
-        txtEstado.text = when {
-            lux < 10f -> getString(R.string.estado_oscuro)
-            lux < 100f -> getString(R.string.estado_tenue)
-            lux < 1000f -> getString(R.string.estado_normal)
-            else -> getString(R.string.estado_brillante)
+
+        //tres ambientes segun el brillo: fondo, letras y etiqueta
+        val (colorFondo, colorTexto, etiqueta) = when {
+            lux < 10f -> Triple(R.color.fondo_oscuro, R.color.texto_lux, R.string.estado_oscuro)
+            lux < 1000f -> Triple(R.color.fondo_lux, R.color.texto_lux, R.string.estado_normal)
+            else -> Triple(R.color.fondo_iluminado, R.color.texto_iluminado, R.string.estado_iluminado)
         }
+
+        root.setBackgroundColor(ContextCompat.getColor(this, colorFondo))
+        txtTitulo.setTextColor(ContextCompat.getColor(this, colorTexto))
+        txtLux.setTextColor(ContextCompat.getColor(this, colorTexto))
+        txtEstado.setTextColor(ContextCompat.getColor(this, colorTexto))
+        divisor.setBackgroundColor(ContextCompat.getColor(this, colorTexto))
+        txtEstado.text = getString(etiqueta)
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
