@@ -58,6 +58,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     }
     //cambios del sensor
     override fun onSensorChanged(event: SensorEvent?) {
+        //inicializo las vistas
         if (event == null || event.sensor.type != Sensor.TYPE_LIGHT) return
 
         val lux = event.values[0]
